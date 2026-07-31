@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: lotto-rust
+    runtime: rust
+    buildCommand: cargo build --release
+    startCommand: ./target/release/lotto-analyzer
+    envVars:
+      - key: CDN_URL
+        value: https://raw.githubusercontent.com/mack3d/lotto-data/main
+      - key: PORT
+        value: 8080
